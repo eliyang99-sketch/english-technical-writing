@@ -11,6 +11,8 @@
 
 这里用 `above` 排除恰好 80 °C 的情况，用 `stays above` 表示连续超温。`only if` 保留了必要条件，避免把它写成满足条件就一定触发告警。
 
+**安装导航**　[Codex](#安装到-codex) · [WorkBuddy](#workbuddy-桌面端) · [Claude Code 和 GitHub Copilot](#claude-code-和-github-copilot) · [使用示例](#使用示例)
+
 ## 功能
 
 | 场景 | Skill 会做什么 |
@@ -53,7 +55,52 @@ git clone https://github.com/eliyang99-sketch/english-technical-writing.git "$HO
 git -C "$HOME/.agents/skills/english-technical-writing" pull --ff-only
 ```
 
+## 安装到其他 Agent
+
+### WorkBuddy 桌面端
+
+本仓库是私有仓库。按 [WorkBuddy 官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)，对话安装适用于技能市场中的技能。导入本仓库时，请使用 **上传技能**。
+
+1. **下载源码**。用有读取权限的 GitHub 账号打开[仓库首页](https://github.com/eliyang99-sketch/english-technical-writing)，选择 **Code → Download ZIP**，解压下载的文件。
+2. **准备技能包**。打开解压后的 `english-technical-writing-main` 文件夹，选中里面的 `SKILL.md`、`references` 和 `agents` 三项，一起压缩为 `english-technical-writing.zip`。打开新 ZIP 时应直接看到以下内容，避免多套一层 `-main` 文件夹。
+
+   ```text
+   english-technical-writing.zip
+   ├── SKILL.md
+   ├── agents/
+   │   └── openai.yaml
+   └── references/
+       ├── coauthoring.md
+       ├── editing.md
+       └── technical.md
+   ```
+
+3. **导入并启用**。在 WorkBuddy 左侧选择 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择刚打包的 ZIP。导入后，在 **已安装** 中找到 `english-technical-writing`，确认开关已开启。
+4. **新建对话试用**。复制下面这段话即可，无需加 Codex 的 `$` 前缀。
+
+   ```text
+   请使用 english-technical-writing 将以下内容翻译成英文操作说明，只输出英文。
+   只有端口速率不低于 1 Gbit/s 时，才能启用 Fast Mode。无需重启。
+   ```
+
+   参考输出为 “You can enable Fast Mode only if the port speed is at least 1 Gbit/s. No restart is required.” 核对译文是否保留了“只有”“含 1 Gbit/s”和“无需重启”这三个条件。
+
+如果导入失败，先检查 ZIP 的第一层是否有 `SKILL.md`，并确认 `references` 内的三个文件都在。如果已安装但新对话找不到技能，检查技能开关。需要更新时，请从 GitHub 下载新版本并重新打包导入。
+
+### Claude Code 和 GitHub Copilot
+
+下载并解压仓库 ZIP，将直接包含 `SKILL.md` 的文件夹改名为 `english-technical-writing`。保留完整目录，按下表放到对应位置。路径中的 `~` 代表用户主目录，项目路径以当前项目根目录为起点。缺少的父目录可自行创建。
+
+| Agent | 技能文件夹位置 | 如何调用 |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | 个人使用选 `~/.claude/skills/english-technical-writing/`，仅当前项目用 `.claude/skills/english-technical-writing/` | 在 Claude Code 中输入 `/english-technical-writing`，后面接具体任务。 |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)（VS Code） | 当前项目的 `.github/skills/english-technical-writing/` | 用 VS Code 打开项目，在 [Copilot Chat](https://code.visualstudio.com/docs/copilot/customization/agent-skills) 输入 `/`，选择 `english-technical-writing` 并输入任务。 |
+
+例如，Claude Code 的个人安装完成后，入口文件应为 `~/.claude/skills/english-technical-writing/SKILL.md`。如果当前项目会共享给其他人，请先确认可以分享此私有技能，再将它提交到项目仓库。
+
 ## 使用示例
+
+以下示例使用 Codex 的 `$english-technical-writing` 前缀。WorkBuddy 可将其换成“请使用 english-technical-writing”，Claude Code 和 VS Code 中的 Copilot 可使用 `/english-technical-writing`。
 
 ### 1. 将中文步骤翻译成英文手册
 
