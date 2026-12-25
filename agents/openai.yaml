@@ -1,0 +1,4 @@
+interface:
+  display_name: "English Technical Writing V2.0"
+  short_description: "英文技术文档撰写、中译英、自然化润色、技术审校与读者测试"
+  default_prompt: "Use $english-technical-writing to turn my material into clear English for the intended reader and verify the technical details against the source."
