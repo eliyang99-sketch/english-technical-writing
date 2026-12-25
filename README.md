@@ -2,6 +2,8 @@
 
 一个面向中文技术团队的 Codex Skill。用中文提供操作步骤、测试记录或英文初稿，即可生成面向海外客户的英文手册、部署指南、技术规格和 POC 报告。默认用英文交付正文，用中文解释关键修改。
 
+**下载 V2.0**　[WorkBuddy 直接导入包](https://github.com/eliyang99-sketch/english-technical-writing/releases/download/v2.0/english-technical-writing.zip) · [Codex、Claude Code 和 Copilot 解压安装包](https://github.com/eliyang99-sketch/english-technical-writing/releases/download/v2.0/english-technical-writing-v2.0.zip) · [发布说明](https://github.com/eliyang99-sketch/english-technical-writing/releases/tag/v2.0)
+
 例如，原文中的“超过”和“持续”都会影响告警条件。
 
 | | 内容 |
@@ -25,7 +27,7 @@
 
 ## 安装到 Codex
 
-写作规则和参考资料已包含在仓库中，无需另装上游 Skill。仓库为私有时，请先确认当前 Git 账号有读取权限。
+写作规则和参考资料已包含在仓库中，无需另装上游 Skill。无需登录 GitHub 即可下载。
 
 如果 Codex 已能找到 `$english-technical-writing`，可以直接跳到[使用示例](#使用示例)。如果已经安装在 `~/.codex/skills/english-technical-writing`，请保留现有安装，避免同名技能出现两次。
 
@@ -41,8 +43,8 @@ git clone https://github.com/eliyang99-sketch/english-technical-writing.git "$HO
 
 ### 手动安装
 
-1. 在 GitHub 仓库首页选择 **Code → Download ZIP**，解压下载的文件。
-2. 将直接包含 `SKILL.md` 的目录重命名为 `english-technical-writing`，连同 `agents` 和 `references` 一起放入用户主目录下的 `.agents/skills/`。
+1. 下载 [V2.0 解压安装包](https://github.com/eliyang99-sketch/english-technical-writing/releases/download/v2.0/english-technical-writing-v2.0.zip)，解压后找到 `english-technical-writing` 文件夹。
+2. 将整个文件夹（包括 `agents` 和 `references`）放入用户主目录下的 `.agents/skills/`。
 3. 确认文件路径为 `~/.agents/skills/english-technical-writing/SKILL.md`，中间没有多余的 `-main` 目录。
 
 ### 验证与更新
@@ -59,24 +61,11 @@ git -C "$HOME/.agents/skills/english-technical-writing" pull --ff-only
 
 ### WorkBuddy 桌面端
 
-本仓库是私有仓库。按 [WorkBuddy 官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)，对话安装适用于技能市场中的技能。导入本仓库时，请使用 **上传技能**。
+按 [WorkBuddy 官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)，对话安装适用于技能市场中的技能。导入本仓库时，请使用 **上传技能**。
 
-1. **下载源码**。用有读取权限的 GitHub 账号打开[仓库首页](https://github.com/eliyang99-sketch/english-technical-writing)，选择 **Code → Download ZIP**，解压下载的文件。
-2. **准备技能包**。打开解压后的 `english-technical-writing-main` 文件夹，选中里面的 `SKILL.md`、`references` 和 `agents` 三项，一起压缩为 `english-technical-writing.zip`。打开新 ZIP 时应直接看到以下内容，避免多套一层 `-main` 文件夹。
-
-   ```text
-   english-technical-writing.zip
-   ├── SKILL.md
-   ├── agents/
-   │   └── openai.yaml
-   └── references/
-       ├── coauthoring.md
-       ├── editing.md
-       └── technical.md
-   ```
-
-3. **导入并启用**。在 WorkBuddy 左侧选择 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择刚打包的 ZIP。导入后，在 **已安装** 中找到 `english-technical-writing`，确认开关已开启。
-4. **新建对话试用**。复制下面这段话即可，无需加 Codex 的 `$` 前缀。
+1. **[下载 WorkBuddy 技能包](https://github.com/eliyang99-sketch/english-technical-writing/releases/download/v2.0/english-technical-writing.zip)**。保留 ZIP 格式，无需解压或重新打包。
+2. **导入并启用**。在 WorkBuddy 左侧选择 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择刚下载的 `english-technical-writing.zip`。导入后，在 **已安装** 中找到 `english-technical-writing`，确认开关已开启。
+3. **新建对话试用**。复制下面这段话即可，无需加 Codex 的 `$` 前缀。
 
    ```text
    请使用 english-technical-writing 将以下内容翻译成英文操作说明，只输出英文。
@@ -85,18 +74,18 @@ git -C "$HOME/.agents/skills/english-technical-writing" pull --ff-only
 
    参考输出为 “You can enable Fast Mode only if the port speed is at least 1 Gbit/s. No restart is required.” 核对译文是否保留了“只有”“含 1 Gbit/s”和“无需重启”这三个条件。
 
-如果导入失败，先检查 ZIP 的第一层是否有 `SKILL.md`，并确认 `references` 内的三个文件都在。如果已安装但新对话找不到技能，检查技能开关。需要更新时，请从 GitHub 下载新版本并重新打包导入。
+如果导入失败，先检查 ZIP 的第一层是否有 `SKILL.md`，并确认 `references` 内的三个文件都在。如果已安装但新对话找不到技能，检查技能开关。需要更新时，请在 [Releases](https://github.com/eliyang99-sketch/english-technical-writing/releases/) 下载新版 WorkBuddy 技能包并导入。
 
 ### Claude Code 和 GitHub Copilot
 
-下载并解压仓库 ZIP，将直接包含 `SKILL.md` 的文件夹改名为 `english-technical-writing`。保留完整目录，按下表放到对应位置。路径中的 `~` 代表用户主目录，项目路径以当前项目根目录为起点。缺少的父目录可自行创建。
+下载并解压 [V2.0 解压安装包](https://github.com/eliyang99-sketch/english-technical-writing/releases/download/v2.0/english-technical-writing-v2.0.zip)，找到直接包含 `SKILL.md` 的 `english-technical-writing` 文件夹。保留完整目录，按下表放到对应位置。路径中的 `~` 代表用户主目录，项目路径以当前项目根目录为起点。缺少的父目录可自行创建。
 
 | Agent | 技能文件夹位置 | 如何调用 |
 | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | 个人使用选 `~/.claude/skills/english-technical-writing/`，仅当前项目用 `.claude/skills/english-technical-writing/` | 在 Claude Code 中输入 `/english-technical-writing`，后面接具体任务。 |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)（VS Code） | 当前项目的 `.github/skills/english-technical-writing/` | 用 VS Code 打开项目，在 [Copilot Chat](https://code.visualstudio.com/docs/copilot/customization/agent-skills) 输入 `/`，选择 `english-technical-writing` 并输入任务。 |
 
-例如，Claude Code 的个人安装完成后，入口文件应为 `~/.claude/skills/english-technical-writing/SKILL.md`。如果当前项目会共享给其他人，请先确认可以分享此私有技能，再将它提交到项目仓库。
+例如，Claude Code 的个人安装完成后，入口文件应为 `~/.claude/skills/english-technical-writing/SKILL.md`。
 
 ## 使用示例
 
